@@ -8,6 +8,7 @@ from sentry_sdk.integrations.django import DjangoIntegration
 DEBUG = False
 
 ALLOWED_HOSTS = env.list('ALLOWED_HOSTS', default=['propvault.in', 'www.propvault.in'])
+CSRF_TRUSTED_ORIGINS = env.list('CSRF_TRUSTED_ORIGINS', default=['https://propvault.in', 'https://www.propvault.in'])
 
 # Postgres
 DATABASES = {
@@ -28,6 +29,7 @@ DATABASES = {
 # Security Settings
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 SECURE_SSL_REDIRECT = env.bool('SECURE_SSL_REDIRECT', default=True)
+SECURE_REDIRECT_EXEMPT = [r'^api/health/$']
 SESSION_COOKIE_SECURE = True
 CSRF_COOKIE_SECURE = True
 SECURE_BROWSER_XSS_FILTER = True
